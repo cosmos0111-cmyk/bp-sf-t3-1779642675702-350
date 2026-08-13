@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (2/2) · sf-t3-1779642675702-350</title>
+  <meta name="description" content="sf-t3-1779642675702-350에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://sf-t3-1779642675702-350.maphoshirts.xyz/posts-2.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+
+ body {
+ font-family: Impact, system-ui, sans-serif;
+ background: #000;
+ color: #fff;
+ line-height: 1.3;
+ font-weight: 400;
+ letter-spacing: 0.02em;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ /* ==============================
+ BRUTALIST LAYOUT SYSTEM
+ ============================== */
+
+ .container {
+ max-width: 1400px;
+ margin: 0 auto;
+ padding: 0 72px;
+ }
+
+ @media (max-width: 768px) {
+ .container {
+ padding: 0 32px;
+ }
+ }
+
+ section {
+ padding: 72px 0;
+ margin-bottom: 0;
+ }
+
+ .section-gap {
+ height: 120px;
+ width: 100%;
+ }
+
+ @media (max-width: 768px) {
+ .section-gap {
+ height: 64px;
+ }
+ }
+
+ h1, h2, h3, h4 {
+ font-family: Impact, system-ui, sans-serif;
+ text-transform: uppercase;
+ line-height: 0.92;
+ letter-spacing: -0.02em;
+ }
+
+ p {
+ font-family: system-ui, sans-serif;
+ font-size: 1rem;
+ line-height: 1.7;
+ color: #ddd;
+ max-width: 720px;
+ }
+
+ a {
+ color: #ff3b00;
+ text-decoration: none;
+ border-bottom: 2px solid transparent;
+ transition: border-color 0.15s ease;
+ }
+
+ a:hover {
+ border-bottom-color: #ff3b00;
+ }
+
+ /* ==============================
+ HEADER / NAV
+ ============================== */
+
+ header {
+ border-bottom: 4px solid #ff3b00;
+ background: #000;
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
+
+ .nav-inner {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 24px 72px;
+ max-width: 1400px;
+ margin: 0 auto;
+ }
+
+ @media (max-width: 768px) {
+ .nav-inner {
+ padding: 16px 32px;
+ }
+ }
+
+ .logo {
+ font-size: 1.8rem;
+ font-family: Impact, system-ui, sans-serif;
+ color: #ff3b00;
+ border: none;
+ letter-spacing: -0.03em;
+ text-transform: uppercase;
+ }
+
+ .logo:hover {
+ border-bottom: none;
+ }
+
+ .nav-links {
+ display: flex;
+ gap: 48px;
+ list-style: none;
+ align-items: center;
+ }
+
+ .nav-links a {
+ font-family: Impact, system-ui, sans-serif;
+ font-size: 1.15rem;
+ color: #fff;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ border-bottom: 2px solid transparent;
+ padding-bottom: 4px;
+ transition: border-color 0.15s ease, color 0.15s ease;
+ }
+
+ .nav-links a:hover {
+ border-bottom-color: #ff3b00;
+ color: #ff3b00;
+ }
+
+ .nav-cta {
+ background: #ff3b00;
+ color: #000 !important;
+ padding: 12px 32px;
+ border: none;
+ font-size: 1rem;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ font-family: Impact, system-ui, sans-serif;
+ transition: background 0.15s ease, transform 0.1s ease;
+ }
+
+ .nav-cta:hover {
+ background: #e03500;
+ transform: scale(1.02);
+ border-bottom: none;
+ }
+
+ /* Hamburger */
+ .hamburger {
+ display: none;
+ flex-direction: column;
+ gap: 6px;
+ cursor: pointer;
+ background: transparent;
+ border: 2px solid #ff3b00;
+ padding: 10px 14px;
+ transition: background 0.2s;
+ }
+
+ .hamburger:hover {
+ background: #ff3b00;
+ }
+
+ .hamburger span {
+ display: block;
+ width: 28px;
+ height: 3px;
+ background: #fff;
+ transition: all 0.2s ease;
+ }
+
+ .hamburger.active span:nth-child(1) {
+ transform: rotate(45deg) translate(5px, 6px);
+ }
+
+ .hamburger.active span:nth-child(2) {
+ opacity: 0;
+ }
+
+ .hamburger.active span:nth-child(3) {
+ transform: rotate(-45deg) translate(5px, -6px);
+ }
+
+ @media (max-width: 768px) {
+ .hamburger {
+ display: flex;
+ }
+
+ .nav-links {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100vh;
+ background: #000;
+ flex-direction: column;
+ justify-content: center;
+ gap: 48px;
+ padding: 40px;
+ display: none;
+ z-index: 99;
+ border: 4px solid #ff3b00;
+ border-top: none;
+ }
+
+ .nav-links.open {
+ display: flex;
+ }
+
+ .nav-links a {
+ font-size: 2rem;
+ }
+
+ .nav-links .nav-cta {
+ font-size: 1.2rem;
+ padding: 16px 48px;
+ }
+ }
+
+ /* ==============================
+ HERO SECTION
+ ============================== */
+
+ .hero {
+ padding: 120px 0 72px 0;
+ position: relative;
+ overflow: hidden;
+ }
+
+ .hero::before {
+ content: '';
+ position: absolute;
+ top: -60px;
+ right: -80px;
+ width: 500px;
+ height: 500px;
+ background: radial-gradient(circle at 30% 30%, #ff3b00 0%, transparent 70%);
+ opacity: 0.3;
+ z-index: 0;
+ transform: rotate(12deg);
+ }
+
+ .hero .container {
+ position: relative;
+ z-index: 1;
+ }
+
+ .hero-grid {
+ display: grid;
+ grid-template-columns: 1.2fr 1fr;
+ gap: 72px;
+ align-items: start;
+ }
+
+ @media (max-width: 768px) {
+ .hero-grid {
+ grid-template-columns: 1fr;
+ gap: 48px;
+ }
+ }
+
+ .hero h1 {
+ font-size: clamp(3.2rem, 10vw, 6rem);
+ color: #fff;
+ margin-bottom: 32px;
+ border-left: 8px solid #ff3b00;
+ padding-left: 24px;
+ transform: skewY(-1deg);
+ }
+
+ .hero h1 span {
+ color: #ff3b00;
+ }
+
+ .hero p {
+ font-size: 1.15rem;
+ margin-bottom: 48px;
+ color: #ccc;
+ }
+
+ .hero-stats {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 48px;
+ margin-top: 40px;
+ }
+
+ .hero-stat {
+ border-left: 4px solid #ff3b00;
+ padding-left: 16px;
+ }
+
+ .hero-stat h3 {
+ font-size: 2.4rem;
+ color: #ff3b00;
+ }
+
+ .hero-stat p {
+ font-size: 0.9rem;
+ margin-bottom: 0;
+ color: #aaa;
+ text-transform: uppercase;
+ letter-spacing: 0.08em;
+ }
+
+ .hero-visual {
+ background: #111;
+ border: 4px solid #ff3b00;
+ padding: 48px 24px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ transform: rotate(1.5deg);
+ min-height: 340px;
+ }
+
+ .hero-visual svg {
+ width: 100%;
+ max-width: 280px;
+ height: auto;
+ margin-bottom: 16px;
+ }
+
+ .hero-visual p {
+ font-family: Impact, system-ui, sans-serif;
+ font-size: 1.1rem;
+ color: #fff;
+ text-transform: uppercase;
+ letter-spacing: 0.12em;
+ text-align: center;
+ }
+
+ @media (max-width: 768px) {
+ .hero-visual {
+ transform: rotate(0);
+ }
+ }
+
+ .hero-cta-group {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 24px;
+ margin-top: 32px;
+ }
+
+ .hero-cta {
+ background: #ff3b00;
+ color: #000;
+ padding: 18px 48px;
+ font-family: Impact, system-ui, sans-serif;
+ font-size: 1.2rem;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ border: none;
+ transition: background 0.15s, transform 0.1s;
+ display: inline-block;
+ }
+
+ .hero-cta:hover {
+ background: #e03500;
+ transform: scale(1.03);
+ border-bottom: none;
+ }
+
+ .hero-cta-outline {
+ background: transparent;
+ color: #fff;
+ border: 3px solid #fff;
+ padding: 15px 44px;
+ font-family: Impact, system-ui, sans-serif;
+ font-size: 1.2rem;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ transition: background 0.15s, color 0.15s;
+ }
+
+ .hero-cta-outline:hover {
+ background: #fff;
+ color: #000;
+ border-bottom: 3px solid #fff;
+ }
+
+ /* ==============================
+ CONTENT SECTION (블로그 본문)
+ ============================== */
+
+ .blog-section {
+ padding-top: 0;
+ }
+
+ .blog-article {
+ border-left: 4px solid #ff3b00;
+ padding-left: 48px;
+ }
+
+ @media (max-width: 768px) {
+ .blog-article {
+ padding-left: 24px;
+ }
+ }
+
+ .blog-article h2 {
+ font-size: 2.8rem;
+ color: #ff3b00;
+ margin-bottom: 24px;
+ transform: skewY(-0.5deg);
+ }
+
+ .blog-article h3 {
+ font-size: 2rem;
+ color: #fff;
+ margin-top: 56px;
+ margin-bottom: 16px;
+ border-bottom: 3px solid #ff3b00;
+ padding-bottom: 8px;
+ }
+
+ .blog-article p {
+ margin-bottom: 24px;
+ font-size: 1.05rem;
+ }
+
+ .blog-article .highlight-box {
+ background: #111;
+ border: 4px solid #ff3b00;
+ padding: 32px;
+ margin: 40px 0;
+ transform: rotate(-0.8deg);
+ }
+
+ .blog-article .highlight-box p {
+ margin-bottom: 0;
+ color: #fff;
+ font-size: 1.1rem;
+ }
+
+ .blog-article ul {
+ list-style: none;
+ padding-left: 0;
+ margin: 32px 0;
+ }
+
+ .blog-article ul li {
+ padding: 12px 0 12px 32px;
+ border-left: 3px solid #ff3b00;
+ margin-bottom: 16px;
+ font-family: system-ui, sans-serif;
+ color: #ddd;
+ }
+
+ .blog-article ul li::before {
+ content: '▸ ';
+ color: #ff3b00;
+ font-weight: bold;
+ }
+
+ /* ==============================
+ UGC REVIEW CARDS
+ ============================== */
+
+ .reviews-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+ gap: 48px;
+ margin-top: 64px;
+ }
+
+ .review-card {
+ background: #0d0d0d;
+ border: 4px solid #333;
+ padding: 32px 24px;
+ transition: border-color 0.2s;
+ position: relative;
+ }
+
+ .review-card:hover {
+ border-color: #ff3b00;
+ }
+
+ .review-card .review-meta {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 16px;
+ font-size: 0.85rem;
+ color: #999;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ }
+
+ .review-card .review-author {
+ font-family: Impact, system-ui, sans-serif;
+ color: #fff;
+ font-size: 1.1rem;
+ }
+
+ .review-card .review-date {
+ color: #666;
+ }
+
+ .review-card .review-stars {
+ color: #ff3b00;
+ font-size: 1.3rem;
+ letter-spacing: 4px;
+ margin-bottom: 12px;
+ }
+
+ .review-card .review-text {
+ font-family: system-ui, sans-serif;
+ font-size: 0.95rem;
+ color: #ccc;
+ line-height: 1.6;
+ }
+
+ /* ==============================
+ FOOTER
+ ============================== */
+
+ footer {
+ border-top: 4px solid #ff3b00;
+ padding: 64px 0 40px;
+ margin-top: 120px;
+ }
+
+ .footer-inner {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ gap: 40px;
+ }
+
+ .footer-left h3 {
+ font-size: 2rem;
+ color: #ff3b00;
+ margin-bottom: 16px;
+ }
+
+ .footer-left p {
+ font-size: 0.95rem;
+ color: #888;
+ margin-bottom: 8px;
+ }
+
+ .footer-right {
+ text-align: right;
+ }
+
+ .footer-right a {
+ font-family: Impact, system-ui, sans-serif;
+ font-size: 1.6rem;
+ color: #fff;
+ border-bottom: 2px solid transparent;
+ }
+
+ .footer-right a:hover {
+ border-bottom-color: #ff3b00;
+ }
+
+ .copyright {
+ margin-top: 48px;
+ padding-top: 24px;
+ border-top: 2px solid #222;
+ font-size: 0.8rem;
+ color: #555;
+ text-align: center;
+ letter-spacing: 0.04em;
+ }
+
+ /* ==============================
+ RESPONSIVE TWEAKS
+ ============================== */
+
+ @media (max-width: 768px) {
+ h1 {
+ font-size: 2.4rem !important;
+ }
+ h2 {
+ font-size: 2rem !important;
+ }
+ h3 {
+ font-size: 1.5rem !important;
+ }
+ .hero {
+ padding: 72px 0 48px;
+ }
+ .hero-stats {
+ gap: 24px;
+ }
+ .hero-stat h3 {
+ font-size: 1.8rem;
+ }
+ }
+ </style>
+  <meta property="og:title" content="글 목록 (2/2) · sf-t3-1779642675702-350">
+  <meta property="og:description" content="sf-t3-1779642675702-350에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://sf-t3-1779642675702-350.maphoshirts.xyz/posts-2.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <div class="nav-inner">
+ <a href="/" class="logo">⚡ NEO·SEC</a>
+ <nav>
+ <ul class="nav-links" id="navLinks">
+ <li><a href="#">홈</a></li>
+ <li><a href="#">서비스</a></li>
+ <li><a href="#">블로그</a></li>
+ 
+ </ul>
+ <div class="hamburger" id="hamburger" aria-label="메뉴 열기" role="button" tabindex="0">
+ 
+ 
+ 
+ </div>
+ </nav>
+ </div>
+</header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 33개 · 2/2 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0215.html">화곡 셔츠룸 근처에서 찾는 마포 코인노래방 방음 시설 비교 가이드 활용법</a>
+        <p class="post-item__summary">화곡 셔츠룸과 같은 유흥 시설을 즐기다 보면 가끔은 소음 차단이 완벽한 공간에서 노래를 부르고 싶어집니다. 하지만 마포 코인노래방을 찾을 때 소음과 진동에 대한 대비가 부족하여 낭패를 보는 경우가 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0166.html">화곡 셔츠룸 비교하듯 살펴보는 연남 유흥 추천정보 가격 기준</a>
+        <p class="post-item__summary">연남 지역에서 유흥을 즐기고자 할 때, 소비자들은 화곡 셔츠룸과 같은 주변 지역의 사례를 참고하여 가격의 적정성을 가늠하곤 합니다. 유흥업의 가격 체계는 서비스의 범위와 이용 시간에 따라 큰 차이를</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0167.html">화곡 셔츠룸 방문 경험으로 분석한 마곡 가라오케 추천정보 예약 팁</a>
+        <p class="post-item__summary">많은 이들이 화곡 셔츠룸과 같은 유사 업종의 경험을 바탕으로 마곡 지역 가라오케를 찾지만, 생각처럼 원활하지 않은 상황을 마주하곤 합니다. 가장 흔히 발생하는 실패 지점은 예약 단계에서 세부적인 조</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0168.html">화곡 셔츠룸 이용객이 확인해야 할 마곡 유흥 추천정보 체크리스트</a>
+        <p class="post-item__summary">화곡 셔츠룸 등을 즐기던 애주가나 유흥 문화 소비자들이 마곡으로 활동 영역을 넓힐 때, 가장 먼저 확인해야 할 것은 해당 장소의 접근성입니다. 유흥 공간은 한 번 방문하고 끝나는 곳이 아니기에, 교</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0169.html">화곡 셔츠룸 방문객을 위한 합정 노래방 추천정보 안내</a>
+        <p class="post-item__summary">오랜만에 모인 지인들과 즐거운 저녁 식사를 마친 뒤, 이차 장소를 물색하던 중 화곡 셔츠룸 등의 키워드를 검색하며 적절한 유흥 문화를 고민하는 경우가 많습니다. 합정 일대의 노래방을 찾을 때는 단순</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0170.html">화곡 셔츠룸 애호가들이 알아보는 연남 클럽 추천정보</a>
+        <p class="post-item__summary">많은 이들이 연남 클럽을 방문할 때 단순히 화려한 조명과 음악만 기대하지만, 이는 실제 현장의 분위기를 반쪽만 이해하는 오해에 불과합니다. 특히 화곡 셔츠룸 같은 조용한 공간에 익숙한 분들은 클럽의</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0171.html">화곡 셔츠룸 이용객을 위한 합정 셔츠룸 추천정보 정리</a>
+        <p class="post-item__summary">합정 셔츠룸을 선택할 때는 인원 구성에 따른 공간의 크기와 배치, 그리고 원활한 서비스 이용이 가능한지를 우선순위로 확인해야 합니다. 화곡 셔츠룸 등에서 익숙하게 경험했던 서비스 품질을 기대하며 찾</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0172.html">화곡 셔츠룸 방문자가 묻는 공덕 가라오케 추천정보</a>
+        <p class="post-item__summary">혹시 화곡 셔츠룸 이용 경험을 바탕으로 새로운 환경인 공덕 가라오케를 찾고 계신가요? 지역마다 유흥 문화의 색깔이 다르기 때문에, 매장을 선택할 때 어떤 기준을 세워야 할지 막막한 것은 자연스러운 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0173.html">화곡 셔츠룸 이용객이 알아두면 좋은 상수 마사지 추천정보</a>
+        <p class="post-item__summary">화곡 셔츠룸 등을 방문한 뒤 피로를 풀기 위해 마사지 샵을 찾는 이들이 많습니다. 하지만 상수 마사지 추천정보를 검색할 때 쏟아지는 후기들이 모두 신뢰할 수 있는 정보는 아닙니다. 합리적인 선택을 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0174.html">화곡 셔츠룸 방문객이 고려할 망원 노래방 추천정보</a>
+        <p class="post-item__summary">화곡 셔츠룸 일정을 마치고 망원 지역에서 노래방을 찾는 수요가 늘고 있습니다. 망원 노래방 추천정보를 찾다 보면 주로 프랜차이즈 형태와 개인이 운영하는 소규모 매장이라는 두 가지 선택지를 마주하게 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0175.html">화곡 셔츠룸 뒤에 찾기 쉬운 홍대 노래방 추천정보</a>
+        <p class="post-item__summary">화곡 셔츠룸 이후 이동하기 좋은 홍대 노래방 추천정보를 찾을 때, 예약 절차를 간과하면 낭패를 보기 쉽습니다. 많은 이용자가 예약을 대수롭지 않게 여겨 현장에서 헛걸음을 하거나 대기 시간이 길어지는</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0176.html">화곡 셔츠룸 이용 후 공덕 셔츠룸 추천정보 확인</a>
+        <p class="post-item__summary">화곡 셔츠룸 경험 이후 연계해서 찾기 좋은 공덕 셔츠룸 추천정보는 위치와 접근성 분석부터 시작됩니다. 셔츠룸의 특성상 야간 방문이 잦으므로 대중교통 이용 가능 여부와 자차 이동 시 주차 편의성을 먼</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/interview-001-1s8p42v.html">화곡 셔츠룸 경험자에게 물어본 현실적인 판단 기준</a>
+        <p class="post-item__summary">마포 지역에서 네트워크 보안 관련 업무를 수행하는 직장인들이 회식이나 친목 모임을 위해 화곡 셔츠룸과 같은 유흥 업소를 알아보는 경우가 있습니다. 하지만 이런 장소를 선택할 때는 단순히 호기심이나 </p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <a class="pager__link" href="posts.html">1</a>
+      <span class="pager__current">2</span>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
